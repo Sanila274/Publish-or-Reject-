@@ -28,7 +28,7 @@
 
   function setLang(l) {
     window.LANG = l;
-    localStorage.setItem('por.lang', l);
+    try { localStorage.setItem('por.lang', l); } catch (e) { /* storage blocked */ }
     document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     document.title = T('title');
     renderChrome();

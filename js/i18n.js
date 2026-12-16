@@ -1,5 +1,8 @@
 /* UI strings + language helper */
-window.LANG = localStorage.getItem('por.lang') || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+window.LANG = (function () {
+  try { const v = localStorage.getItem('por.lang'); if (v) return v; } catch (e) { /* storage blocked */ }
+  return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+})();
 
 window.L = function (x) {
   if (x === null || x === undefined) return '';
