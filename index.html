@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publish or Reject</title>
+  <meta name="description" content="A peer-review game: read fictional scientific papers, check the data and decide whether to publish or reject. All papers and data are hypothetical.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232457c5'/><path d='M16 0h16v32H16z' fill='%23c8312f'/><text x='16' y='22' font-family='Arial' font-weight='900' font-size='14' text-anchor='middle' fill='white'>P/R</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // set theme before paint to avoid a flash
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('por.theme'));
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="brandBtn" aria-label="Home"><span class="mark">P/R</span><span class="txt" id="brandTxt">Publish or Reject</span></button>
+    <div class="spacer"></div>
+    <div class="hud" id="hud"></div>
+    <button class="chip ghost" id="homeBtn" style="display:none">Home</button>
+    <button class="chip" id="langBtn" aria-label="Switch language">中文</button>
+    <button class="chip" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main id="app"></main>
+  <footer id="footer"></footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/zh-auto.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/data/categories.js"></script>
+  <script src="js/data/medicine.js"></script>
+  <script src="js/data/math.js"></script>
+  <script src="js/data/econ.js"></script>
+  <script src="js/data/basic.js"></script>
+  <script src="js/data/physics.js"></script>
+  <script src="js/data/social.js"></script>
+  <script src="js/data/psych.js"></script>
+  <script src="js/data/env.js"></script>
+  <script src="js/data/cs.js"></script>
+  <script src="js/data/nutrition.js"></script>
+  <script src="js/data/stats.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
