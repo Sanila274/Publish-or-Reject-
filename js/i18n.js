@@ -116,6 +116,7 @@ window.UI = {
 
   hbIntro: { en: 'The tricks hidden in this journal, and how to catch them. (Mild spoilers.)', zh: '本期刊中暗藏的各种花招，以及识破它们的方法。（含轻微剧透）' },
   theme: { en: 'Theme', zh: '主题' },
+  byLine: { en: 'by', zh: '作者：' },
   howTo: { en: 'How to play', zh: '玩法说明' },
   howToSteps: {
     en: [

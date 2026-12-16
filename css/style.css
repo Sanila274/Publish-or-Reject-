@@ -293,6 +293,7 @@ table.data tr.bold td { font-weight: 700; }
 .hb-item b { font-family: var(--serif); font-size: 1.05rem; }
 
 footer { text-align: center; font-size: .78rem; color: var(--ink-3); padding: 20px; }
+footer .credit { font-size: .9rem; color: var(--ink-2); margin-bottom: 4px; font-family: var(--serif); }
 
 @media (max-width: 640px) {
   .hud .lbl { display: none; }

@@ -41,7 +41,7 @@
     $('#langBtn').textContent = T('langName');
     $('#homeBtn').textContent = T('home');
     $('#homeBtn').style.display = user && current !== 'login' && current !== 'disclaimer' ? '' : 'none';
-    $('#footer').textContent = T('footer');
+    $('#footer').innerHTML = `<div class="credit"><b>${esc(T('title'))}</b> · ${esc(T('byLine'))} Sanila.N.K</div><div>${esc(T('footer'))}</div>`;
     updateHud();
   }
   function updateHud() {
