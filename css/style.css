@@ -311,3 +311,15 @@ footer .credit { font-size: .9rem; color: var(--ink-2); margin-bottom: 4px; font
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .stamp { opacity: .9; transform: rotate(var(--rot)); }
 }
+
+/* extra chart types */
+svg.chart .plotbg { fill: #ffffff; }
+:root[data-theme="dark"] svg.chart .plotbg { fill: #0f1012; }
+svg.chart .frame { stroke: var(--ink-3); stroke-width: 1; }
+svg.chart .gate { stroke: var(--ink); stroke-width: 1.4; fill: none; }
+svg.chart .gate-label { font-size: 11.5px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+svg.chart .cell { cursor: crosshair; }
+svg.chart .cellv { font-size: 10px; font-weight: 600; }
+svg.chart .whisk { stroke: var(--ink-2); stroke-width: 1.3; }
+svg.chart .bpt { fill-opacity: .55; }
+svg.chart .meanbar { stroke: var(--ink); stroke-width: 2.4; }

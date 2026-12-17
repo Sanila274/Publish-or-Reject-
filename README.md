@@ -6,9 +6,10 @@ A peer-review game. You are a reviewer for a set of (fictional) scientific journ
 
 ## Features
 
-- **110 hypothetical papers** across 11 journal desks: Medicine; Mathematics; Economics & Business; Basic Sciences (Biology & Chemistry); Physics; Literature, Politics & Sociology; Psychology & Neuroscience; Environment & Climate; Computer Science & AI; Nutrition & Sports Science; and a Statistics "boss level" desk. Plus a Mixed desk with 10 random papers.
+- **165 hypothetical papers** (15 per desk) across 11 journal desks: Medicine; Mathematics; Economics & Business; Basic Sciences (Biology & Chemistry); Physics; Literature, Politics & Sociology; Psychology & Neuroscience; Environment & Climate; Computer Science & AI; Nutrition & Sports Science; and a Statistics "boss level" desk. Plus a Mixed desk with 10 random papers.
 - About a third of the papers are sound and should be published. The rest hide real tricks: relative vs absolute risk, p-hacking, subgroup fishing, regression to the mean, Simpson's paradox, base-rate neglect, survivorship bias, confounding, truncated and dual axes, cherry-picked windows, impossible means (GRIM), too-perfect data, pseudoreplication, data leakage, overfitting, conclusions that contradict the paper's own tables, and more.
-- Real charts (bar, line, scatter, forest plots, tables) drawn in SVG with hover tooltips and a data-table view.
+- 55 of the papers (5 per desk) are harder cases tagged `level: 'hard'` internally: longer, more ambiguous claims, sound papers with cautious or vague conclusions, and flaws hidden in supplements (circular analysis, healthy adherer effect, publication bias, benchmark contamination, regression to the mean and more). The tag is not shown in the game yet; it is there for future easy / medium / hard levels.
+- Real charts drawn in SVG with hover tooltips and a data-table view: bar (grouped or stacked, with overlay line), line (error bars, highlighted windows, reference lines), scatter (fits, log axis, reference lines, ROC / calibration / Bland–Altman / funnel plots), forest plots, heatmaps, box and strip plots, flow cytometry dot plots with gates, Kaplan–Meier survival curves with numbers at risk, volcano plots, western blots, and tables.
 - Disclaimer right after login, a briefing before each desk, a How to Play page, a Reviewer's Handbook, and a personal statistics page.
 - Stamp animation: blue **PUBLISHED**, red **REJECTED**.
 - Light and dark mode. English and Chinese (中文).
@@ -28,14 +29,15 @@ css/style.css         theme (light/dark), layout, stamp animation
 js/i18n.js            interface text in English and Chinese
 js/charts.js          tiny SVG chart renderer
 js/app.js             game logic and screens
-js/data/*.js          papers, one file per desk (categories.js holds desks + handbook)
+js/data/*.js          papers, one file per desk (categories.js holds desks + handbook);
+                      hard-*.js hold the harder papers for each desk
 js/zh-auto.js         machine translations of paper text (generated)
 tools/translate.js    regenerates js/zh-auto.js
 ```
 
 ## Adding papers
 
-Papers are written in English only. Add an entry to the right file in `js/data/` (copy an existing one: `verdict` is `'publish'` or `'reject'`, and `flaw` / `explain` power the answer screen). Then run:
+Papers are written in English only. Add an entry to the right file in `js/data/` (copy an existing one: `verdict` is `'publish'` or `'reject'`, and `flaw` / `explain` power the answer screen; add `level: 'hard'` for a hard case). New files must also be listed in `index.html` and in `tools/translate.js`. Then run:
 
 ```
 node tools/translate.js

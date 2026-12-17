@@ -1,0 +1,98 @@
+/* Statistics desk: HARD papers. Fictional. */
+PAPERS.push(
+{
+  id: 'stat-h1', cat: 'stats', verdict: 'reject', level: 'hard',
+  title: 'Green office plants improve workplace concentration: a field study in 24 offices',
+  authors: 'N. Abara, C. Lindholm, P. Duarte',
+  keywords: 'researcher degrees of freedom; multiverse analysis; field experiment; p-hacking',
+  abstract: 'Biophilic design is increasingly popular, but evidence for its benefits is thin. In 24 open-plan offices, 12 randomly chosen offices received indoor plants and 12 did not. After eight weeks, 610 employees completed a computerised sustained-attention task. Employees in offices with plants made fewer attention lapses (adjusted difference −1.9 lapses, p = 0.03). The effect was robust after adjustment for age, job type and caffeine intake and after excluding participants with extreme scores. These findings indicate that a simple, low-cost intervention can improve concentration at work.',
+  methods: 'Main model: linear regression of lapses on plant condition, adjusted for age, job type and caffeine; participants above 3 SD excluded; standard errors not clustered by office. An appendix requested by reviewers re-ran the analysis under all combinations of reasonable choices (outlier rule, covariate set, outcome version, clustering).',
+  figures: [
+    { type: 'heatmap', title: 'Appendix: p-value for the plant effect under 48 reasonable analysis choices', rows: ['No exclusion', 'Exclude > 2.5 SD', 'Exclude > 3 SD', 'Median split outcome'], cols: ['No covariates', 'Age', 'Age + job', 'Age + job + caffeine', 'No cov. (clustered)', 'Age (clustered)', 'Age + job (clustered)', 'All (clustered)', 'All + dept', 'All + dept (clustered)', 'All + shift', 'All + shift (clustered)'],
+      values: [[0.31, 0.27, 0.19, 0.12, 0.58, 0.54, 0.47, 0.38, 0.22, 0.51, 0.16, 0.44], [0.18, 0.14, 0.09, 0.06, 0.45, 0.41, 0.33, 0.27, 0.11, 0.39, 0.08, 0.35], [0.12, 0.09, 0.05, 0.03, 0.40, 0.36, 0.29, 0.22, 0.07, 0.34, 0.06, 0.31], [0.44, 0.41, 0.36, 0.29, 0.69, 0.66, 0.61, 0.53, 0.38, 0.62, 0.33, 0.57]], min: 0, max: 0.7, showValues: true, digits: 2, scaleLabel: 'p-value' },
+    { type: 'bar', title: 'How many of the 48 analyses reach p < 0.05?', labels: ['p < 0.05', '0.05 – 0.10', 'p ≥ 0.10'], series: [{ name: 'Number of analyses', values: [1, 4, 43] }], yLabel: 'Analyses', yMin: 0, yMax: 48 },
+    { type: 'table', title: 'Design facts', head: ['Item', 'Value'], rows: [['Unit of randomisation', 'Office (24)'], ['Unit of analysis in main model', 'Employee (610)'], ['Intra-office correlation of lapses', '0.08'], ['Analysis plan registered in advance', 'No']] }
+  ],
+  results: 'Participants in plant offices also reported higher satisfaction with their workspace (p < 0.001).',
+  conclusion: 'Office plants improve concentration.',
+  flaw: 'One favourable analysis out of many (and wrong clustering)',
+  explain: 'The reported p = 0.03 comes from exactly one cell of the 48-analysis multiverse; 43 of 48 reasonable analyses give p ≥ 0.10. Without a preregistered plan, the published choice looks selected. In addition, offices, not individuals, were randomised, so standard errors must be clustered by office; every clustered analysis is non-significant. The satisfaction result is unsurprising (people like plants and know they have them) and says nothing about concentration. The honest summary: no reliable evidence of an effect on attention.'
+},
+{
+  id: 'stat-h2', cat: 'stats', verdict: 'reject', level: 'hard',
+  title: 'A meta-analysis of 42 studies confirms that brief "power breathing" exercises boost exam performance',
+  authors: 'D. Feld, A. Nkemelu, S. Watanabe',
+  keywords: 'meta-analysis; publication bias; small-study effects; funnel plot; education',
+  abstract: 'Short breathing exercises before exams are promoted in many schools. We pooled 42 published studies (6,900 students) testing a two-minute breathing routine before tests. The pooled effect was a moderate improvement in exam scores (standardised mean difference 0.30, 95% CI 0.21 to 0.40, p < 0.0001). Thirty-four of the 42 studies found a positive effect. Given its strength and consistency, this evidence supports adopting breathing exercises in all schools as a free way to raise achievement.',
+  methods: 'Literature search of journals only (no theses, registries or unpublished data). Random-effects model. Funnel plot and Egger test reported in the appendix along with results of the three largest preregistered trials.',
+  figures: [
+    { type: 'scatter', title: 'Funnel plot: each study\'s effect vs its precision', groups: [{ name: 'Published studies', points: [[0.06, 0.064], [0.4, 0.245], [0.88, 0.426], [-0.29, 0.204], [0.99, 0.449], [0.55, 0.19], [0.88, 0.386], [0.51, 0.238], [0.15, 0.307], [-0.02, 0.246], [-0.2, 0.21], [0.76, 0.37], [1.33, 0.387], [0.72, 0.357], [0.58, 0.236], [0.4, 0.186], [0.27, 0.163], [0.19, 0.07], [0.28, 0.337], [0.95, 0.443], [0.43, 0.154], [1.05, 0.445], [0.48, 0.191], [0.61, 0.284], [0.92, 0.394], [0.51, 0.246], [0.82, 0.283], [0.23, 0.09], [0.52, 0.229], [0.0, 0.061], [0.52, 0.241], [0.4, 0.327], [-0.04, 0.064], [0.05, 0.41], [-0.08, 0.414], [-0.13, 0.194], [1.13, 0.433], [0.37, 0.333], [0.31, 0.17], [0.16, 0.068], [0.32, 0.125], [-0.12, 0.18]]}],
+      lines: [{ name: 'Expected 95% region if true effect = pooled', points: [[0.30, 0], [0.30 - 0.98, 0.5]], dashed: true }, { name: ' ', points: [[0.30, 0], [0.30 + 0.98, 0.5]], dashed: true }],
+      xLabel: 'Effect size (SMD)', yLabel: 'Standard error (larger = smaller study)', xMin: -0.6, xMax: 1.4, yMin: 0, yMax: 0.5, caption: 'Smaller studies are higher up. Symmetry is expected without bias.' },
+    { type: 'forest', title: 'Appendix: largest preregistered trials and bias-adjusted estimates', ref: 0, xMin: -0.3, xMax: 0.6, ticks: [-0.2, 0, 0.2, 0.4], estLabel: 'SMD [95% CI]',
+      rows: [{ label: 'Preregistered trial 1 (n=1,480)', est: 0.03, lo: -0.07, hi: 0.13 }, { label: 'Preregistered trial 2 (n=1,120)', est: -0.02, lo: -0.14, hi: 0.10 }, { label: 'Preregistered trial 3 (n=960)', est: 0.05, lo: -0.08, hi: 0.18 }, { label: 'Published studies, pooled', est: 0.30, lo: 0.21, hi: 0.40 }, { label: 'Pooled, adjusted for small-study effects (PET)', est: 0.04, lo: -0.06, hi: 0.14, overall: true }] }
+  ],
+  results: 'Egger test for funnel asymmetry: p < 0.001. Heterogeneity I² = 63%.',
+  conclusion: 'Breathing exercises reliably improve exam performance.',
+  flaw: 'Publication bias and small-study effects',
+  explain: 'The funnel plot is lopsided: small, imprecise studies (top) almost all show large positive effects, while the missing small studies with null or negative results were probably never published. Larger studies cluster near zero. The three biggest preregistered trials, which had to report whatever they found, show effects near zero, and a standard bias adjustment drops the estimate from 0.30 to 0.04. Counting "34 of 42 positive" just counts what got published. The evidence does not support a school-wide policy.'
+},
+{
+  id: 'stat-h3', cat: 'stats', verdict: 'publish', level: 'hard',
+  title: 'A Bayesian reanalysis of an early-mobilisation trial in intensive care, with sensitivity to prior beliefs',
+  authors: 'R. Okonjo, H. Lund, M. Esposito, A. Kaur',
+  keywords: 'Bayesian statistics; prior sensitivity; clinical trials; posterior probability; ICU',
+  abstract: 'A randomised trial of early mobilisation in intensive care (n = 750) reported 90-day mortality of 22.4% vs 25.9% (risk difference −3.5 percentage points, p = 0.27) and was described as "negative". We reanalysed it with Bayesian methods to estimate the probability of benefit under a range of prior beliefs, from sceptical to optimistic. Under a weakly informative prior, the probability that early mobilisation reduces mortality at all was 87%, but the probability of a reduction of at least 2 percentage points, often considered clinically important, was 66%, and the probability of a reduction of at least 5 points was only 31%. These conclusions changed little across reasonable priors. The trial is therefore best described as inconclusive rather than negative: it makes a large benefit unlikely but leaves a modest benefit plausible.',
+  methods: 'Bayesian logistic regression of 90-day mortality. Priors on the log odds ratio centred at 0 (neutral), −0.1 (optimistic) or +0.05 (sceptical), with standard deviations from 0.1 to 1. Priors and analysis plan published before reanalysis. Posterior summaries computed by Markov chain Monte Carlo with convergence checks.',
+  figures: [
+    { type: 'heatmap', title: 'Probability that early mobilisation reduces mortality, under different priors', rows: ['Prior SD 0.1 (strong)', 'Prior SD 0.25', 'Prior SD 0.5', 'Prior SD 1 (weak)'], cols: ['Sceptical (mean +0.05)', 'Neutral (mean 0)', 'Optimistic (mean −0.1)'],
+      values: [[0.66, 0.79, 0.93], [0.81, 0.85, 0.90], [0.85, 0.87, 0.88], [0.86, 0.87, 0.87]], min: 0.5, max: 1, showValues: true, digits: 2, scaleLabel: 'P(benefit)' },
+    { type: 'line', title: 'Posterior distribution of the risk difference (neutral, weak prior)', x: [-12, -10, -8, -6, -4, -2, 0, 2, 4, 6],
+      series: [{ name: 'Posterior density', values: [0.3, 1.2, 3.4, 7.0, 10.2, 10.5, 7.4, 3.6, 1.2, 0.3], noDots: true }],
+      vline: { at: 6, label: 'No effect' }, highlight: { from: 0, to: 5, label: 'Benefit ≥ 2 points: 66%' }, xLabel: 'Risk difference (percentage points)', yLabel: 'Relative density', yMin: 0, yMax: 12 },
+    { type: 'table', title: 'Posterior probabilities (neutral prior, SD 0.5)', head: ['Event', 'Probability'],
+      rows: [['Any reduction in mortality', '87%'], ['Reduction ≥ 2 percentage points', '66%'], ['Reduction ≥ 5 percentage points', '31%'], ['Increase in mortality ≥ 2 points', '4%']] }
+  ],
+  results: 'Posterior median risk difference −3.4 points (95% credible interval −9.6 to +2.8).',
+  conclusion: 'Early mobilisation may modestly reduce mortality, but the trial cannot confirm or exclude a benefit of the size that would matter clinically. Larger trials are justified.',
+  flaw: 'Sound paper',
+  explain: 'This is a sound paper. A non-significant p-value does not prove "no effect"; the Bayesian reanalysis expresses what the data do say as probabilities for clinically meaningful thresholds. Priors and plans were published in advance, and the heatmap shows the conclusion is not driven by any single prior choice (it only shifts under a strong, sceptical prior). The conclusion is deliberately hedged ("may", "cannot confirm or exclude") because that is what the evidence supports.'
+},
+{
+  id: 'stat-h4', cat: 'stats', verdict: 'reject', level: 'hard',
+  title: 'Targeted tutoring transforms struggling pupils: lowest scorers gain 10 points in one term',
+  authors: 'J. Whitford, M. Adeyemi, L. Carvalho',
+  keywords: 'regression to the mean; education; selection; pre–post design',
+  abstract: 'Interventions for struggling pupils are a policy priority. In 30 schools, pupils scoring in the bottom 15% of an autumn maths test (n = 410) were enrolled in weekly small-group tutoring. In the spring retest, their scores rose by an average of 10 points (p < 0.0001), while pupils in the top 15% fell by 8 points. The improvement was largest for pupils with the lowest autumn scores. These results show that targeted tutoring is highly effective and, interestingly, suggest that high achievers might benefit from similar attention. We recommend expanding the programme nationally.',
+  methods: 'Pre–post comparison of tutored pupils. Pupils not tutored (all other pupils, n = 2,320) also took both tests; the relationship between autumn score and change for all pupils is shown in the figure. Test–retest reliability of the maths test: 0.70.',
+  figures: [
+    { type: 'scatter', title: 'Change in score vs autumn score (sample of pupils)', groups: [{ name: 'Tutored (bottom 15%)', points: [[41, 7], [34, 8], [42, -9], [41, 10], [37, 23], [36, 12], [35, 28], [39, 24], [28, 23], [30, 12], [38, 7], [31, -21], [24, 14], [40, 15], [42, 19], [34, 1], [38, 17], [39, -14], [19, 17], [21, 16], [42, 36], [33, 20], [40, 31], [39, -3], [38, -3], [42, 8], [40, 8], [40, 8], [30, 12], [41, 13], [40, 10], [31, 35], [42, -24], [39, 10], [35, 12], [37, 25], [30, 28], [39, 6], [35, 9], [18, 14], [31, 1], [34, 3], [33, 31], [40, -1], [41, 21], [23, -4], [39, 13], [39, 7], [41, -2], [31, 4]] }, { name: 'Not tutored', points: [[69, 13], [66, -3], [77, -12], [52, 19], [63, 4], [46, 4], [71, -6], [45, -3], [44, 4], [68, -19], [85, 13], [51, -1], [52, 16], [52, -4], [60, 7], [43, -12], [74, 7], [62, 0], [78, -18], [71, -8], [70, -13], [75, 10], [97, -9], [80, -20], [62, 9], [67, -8], [52, 9], [70, -30], [59, -29], [47, 4], [55, -17], [63, -18], [84, -21], [70, 4], [57, -11], [77, 1], [64, 12], [69, -13], [68, 2], [45, -14], [67, 4], [63, 3], [82, -13], [59, 12], [58, -7], [65, 18], [87, -31], [73, 10], [77, -14], [70, -2], [78, 7], [54, 14], [82, 6], [81, -19], [76, -12], [78, 5], [61, -13], [43, 31], [62, 13], [87, -11], [77, -8], [82, -11], [80, -12], [62, -1], [61, 1], [43, -6], [56, 12], [56, -7], [74, -3], [64, -9], [71, 0], [67, -16], [76, -12], [68, 6], [53, -5], [78, -25], [92, 8], [64, -19], [66, -11], [94, -7], [91, -2], [55, 9], [59, -6], [72, 5], [66, 3], [90, -4], [78, -14], [78, -5], [65, -6], [55, -7], [51, -8], [80, 22], [69, -7], [59, -24], [75, -6], [78, -15], [64, 9], [50, 31], [71, 15], [50, -10], [68, 3], [93, -26], [85, 2], [43, 10], [76, 9], [92, -17], [70, 17], [52, -4], [65, -17], [50, 22], [80, -4], [70, -14], [63, 7], [49, 8], [49, 7], [84, 2], [83, -26], [69, -1], [69, 9], [59, -2], [70, 4], [44, -15], [63, -8], [89, -2], [70, -5], [58, 6], [48, 21], [58, 5], [90, -34], [55, 9], [75, -18], [70, -12], [91, -6], [53, -6], [72, -13], [70, 2], [50, -7], [78, 17], [77, 6], [75, 6], [68, -16], [49, 20], [42, 9], [72, -27], [73, -13], [96, -17], [95, -14], [75, 8], [82, 6], [68, 1], [103, -33], [90, -21], [70, 6], [71, 19], [56, -11], [61, -12], [43, -6], [68, -28], [43, 6], [62, -5], [54, 10], [75, -16], [70, 0], [95, -14], [53, 8], [63, 3], [53, 15], [93, -5], [76, -15], [64, 1], [65, 10], [73, -1], [61, -13], [73, 8], [83, -2], [77, -11], [60, -6], [57, -16], [54, -11], [52, 6], [60, 4], [56, -4], [57, -26], [56, -17], [56, 5], [92, -2], [61, -26], [43, -5], [68, 0], [64, 18], [54, -7], [81, -20], [104, -1], [82, -17], [69, -30]] }], fit: 'all', hline: 0,
+      xLabel: 'Autumn score', yLabel: 'Spring − autumn', xMin: 20, xMax: 100, yMin: -40, yMax: 45 },
+    { type: 'bar', title: 'Mean change by autumn score band', labels: ['Bottom 15% (tutored)', 'Bottom 15–30% (not tutored)', 'Middle', 'Top 15%'], series: [{ name: 'Mean change', values: [10, 5, -0.9, -8] }], yLabel: 'Points', yMin: -15, yMax: 15 },
+    { type: 'table', title: 'Expected change from regression to the mean alone (reliability 0.70)', head: ['Band', 'Expected change', 'Observed change'],
+      rows: [['Bottom 15%', '+8.2', '+10'], ['Bottom 15–30%', '+4.1', '+5'], ['Top 15%', '−8.2', '−8']] }
+  ],
+  results: 'Gains were consistent across schools.',
+  conclusion: 'Targeted tutoring dramatically improves the scores of struggling pupils.',
+  flaw: 'Regression to the mean',
+  explain: 'Pupils were selected for having very low scores on one test. Because tests are noisy (reliability 0.70), some of those pupils had an unlucky day and will score higher next time regardless; likewise top scorers tend to drop. The figure shows the same downward-sloping pattern among untutored pupils: those just above the cut-off, who got no tutoring, gained 5 points. Regression to the mean alone predicts about +8.2 for the bottom group. Tutoring may add a little (perhaps 1–2 points) but a proper evaluation needs a randomised or comparable control group, not a pre–post change in a group selected for extreme scores.'
+},
+{
+  id: 'stat-h5', cat: 'stats', verdict: 'publish', level: 'hard',
+  title: 'Ranking hospitals fairly: hierarchical models reduce spurious extremes in surgical mortality league tables',
+  authors: 'E. Varga, O. Mensah, T. Hayashi, P. Lindqvist',
+  keywords: 'hierarchical models; shrinkage; provider profiling; league tables; small samples',
+  abstract: 'Hospital league tables often rank hospitals by raw mortality rates, which are unreliable for small hospitals. Using data on 18,400 operations in 40 hospitals, we compared raw risk-adjusted mortality with estimates from a hierarchical (multilevel) model that partially pools each hospital toward the overall average in proportion to its uncertainty. Small hospitals with extreme raw rates, including the apparent best and worst, moved strongly toward the average, while large hospitals changed little. Only two hospitals had 95% intervals excluding the average after pooling, compared with nine flagged by raw rates. In a validation using the following two years, the hierarchical estimates predicted future mortality better than raw rates (mean squared error 31% lower). League tables based on hierarchical models seem fairer and more stable, though they may be slower to detect genuine problems at small hospitals.',
+  methods: 'Risk adjustment for age, urgency, procedure type and comorbidity. Random-intercept logistic model. Prediction tested on years 3–4 not used in fitting.',
+  figures: [
+    { type: 'scatter', title: 'Raw vs hierarchical estimates of mortality (each point = hospital)', groups: [{ name: 'Small (< 200 operations)', points: [[0.0, 2.6], [8.3, 3.9], [4.0, 3.4], [1.7, 3.0], [5.0, 3.4], [2.8, 3.1], [2.7, 3.1], [2.5, 3.1], [1.2, 2.9], [2.5, 3.1], [4.0, 3.4], [1.1, 2.6], [1.0, 2.8], [0.0, 2.6], [1.2, 2.9], [1.7, 3.0], [1.2, 2.9], [1.7, 3.0], [3.0, 3.2], [3.3, 3.2], [5.6, 3.9], [2.0, 2.9]] }, { name: 'Large (≥ 200 operations)', points: [[2.4, 2.8], [2.9, 3.0], [5.0, 4.0], [2.2, 2.6], [2.6, 2.8], [2.6, 2.7], [4.0, 3.6], [3.7, 3.4], [1.7, 2.5], [3.3, 3.3], [4.3, 3.7], [4.0, 3.5], [2.0, 2.7], [3.0, 3.0], [2.9, 3.0], [2.5, 2.7], [4.0, 3.6], [2.6, 2.9]] }], diag: true, hline: 3.2,
+      xLabel: 'Raw risk-adjusted mortality (%)', yLabel: 'Hierarchical estimate (%)', xMin: 0, xMax: 9, yMin: 0, yMax: 9, caption: 'Diagonal: no change. Horizontal line: overall average 3.2%. Small hospitals are pulled toward the line.' },
+    { type: 'forest', title: 'Hospitals with the most extreme raw rates, before and after pooling', ref: 3.2, xMin: 0, xMax: 10, ticks: [0, 2, 4, 6, 8], estLabel: '% [95% interval]',
+      rows: [{ label: 'H31 raw (n=64)', est: 0.0, lo: 0.0, hi: 5.6 }, { label: 'H31 hierarchical', est: 2.5, lo: 1.3, hi: 4.1 }, { label: 'H07 raw (n=88)', est: 8.0, lo: 3.3, hi: 15.7 }, { label: 'H07 hierarchical', est: 4.1, lo: 2.6, hi: 6.2 }, { label: 'H12 raw (n=1,240)', est: 5.1, lo: 3.9, hi: 6.5 }, { label: 'H12 hierarchical', est: 4.9, lo: 3.8, hi: 6.2 }] }
+  ],
+  results: 'Rank correlation between raw rates in years 1–2 and years 3–4 was 0.31; between hierarchical estimates and years 3–4 raw rates, 0.52.',
+  conclusion: 'Hierarchical models give more reliable hospital comparisons than raw rates, especially for small hospitals. They should complement, not replace, monitoring that can quickly detect problems.',
+  flaw: 'Sound paper',
+  explain: 'This is a sound paper. Small samples produce extreme rates by chance: a hospital with 64 operations and zero deaths is probably lucky, not the best in the country. Partial pooling accounts for this, as shown by small hospitals moving toward the average while large ones (like H12, which stays high and remains flagged) hardly move. Importantly, the authors validated the method on future data and openly mention its downside, slower detection at small hospitals.'
+}
+);
